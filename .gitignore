@@ -1,0 +1,23 @@
+# Secrets & local environment files (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+client_secret*.json
+
+# OS & IDE
+.DS_Store
+.idea/
+*.iml
+
+# Backend
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local

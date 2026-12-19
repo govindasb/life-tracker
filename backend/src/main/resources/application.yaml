@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: life-tracker
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://dev-postgres:5432/life_tracker_db}
+    username: ${DB_USERNAME:developer}
+    password: ${DB_PASSWORD:}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  cors:
+    allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+  google-calendar:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:8081/api/integrations/google-calendar/callback}
+    frontend-url: ${FRONTEND_ORIGIN:http://localhost:5173}
